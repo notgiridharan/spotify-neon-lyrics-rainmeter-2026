@@ -63,6 +63,10 @@ The same links are in the skin: **Settings → About**.
 
 ## Install
 
+0. **Missing something?** Double-click [`Install-Prerequisites.bat`](Install-Prerequisites.bat) (as a normal user, not admin).
+   It checks Rainmeter, the WebNowPlaying plugin, Spotify Desktop, Spicetify + `webnowplaying.js` and `curl`,
+   and asks before installing anything that's missing (via winget / the official GitHub release).
+   `Install-Prerequisites.bat /check` only reports.
 1. Download `SpotifyNeonLyrics_<version>.rmskin` from [`releases/`](releases/) and double-click it
    (or copy the `SpotifyNeonLyrics` folder to `Documents\Rainmeter\Skins\` and load `Main.ini`).
 2. Play a song. **Double-click the lyrics**, right-click → *Customize layout…*, or hover the lyrics for 2 seconds and click the ⚙ button that appears in the top-right corner (next to it: click-through on/off and power).

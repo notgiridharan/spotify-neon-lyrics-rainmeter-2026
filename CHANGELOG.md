@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- **`Install-Prerequisites.bat`** (repo root): checks Rainmeter 4.5+, the WebNowPlaying plugin, Spotify Desktop (warns about the Microsoft Store version),
+  Spicetify with `webnowplaying.js`, `curl.exe` and whether the skin is installed. For each missing piece it asks before installing
+  (winget for Rainmeter / Spotify / Spicetify; the plugin DLL from the official WebNowPlaying GitHub release), and can open the `.rmskin` from `releases/`.
+  `/check` only reports. README *Install* links to it.
+
 ## 4.9.0
 - **Click-through button:** a third button between the settings gear and the power button turns click-through on/off (lit purple = on). It appears with the others after the 2-second hover,
   and stays visible while click-through is on (a click-through skin can't see the pointer). The state is saved, kept in sync with *Settings -> More -> Lyrics click-through*,
