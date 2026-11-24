@@ -7,3 +7,4 @@ dist/
 __pycache__/
 SpotifyNeonLyrics/@Resources/Logs/*
 !SpotifyNeonLyrics/@Resources/Logs/.gitkeep
+SpotifyNeonLyrics/@Resources/Settings/lyrics_picks.txt

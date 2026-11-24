@@ -24,8 +24,8 @@ EXCLUDE = [
     "_Presets/*", "_System/*", "_Legacy/*", "Main_SYNCFIX.ini",          # legacy experiments
     "@Resources/Scripts/*_GOLDEN.lua", "@Resources/Scripts/*_SYNCFIX.lua",
     "@Resources/Styles/*", "@Resources/Modules/*",           # only used by the legacy files
-    "@Resources/Settings/User.inc", "@Resources/Settings/offsets.txt",
-    "@Resources/Layouts/*.txt", "@Resources/Cache/*.json", "@Resources/Cache/song_state.txt", "@Resources/Logs/*.log", "@Resources/Logs/*.old",
+    "@Resources/Settings/User.inc", "@Resources/Settings/offsets.txt", "@Resources/Settings/lyrics_picks.txt",
+    "@Resources/Layouts/*.txt", "@Resources/Cache/*.json", "@Resources/Cache/*.txt", "@Resources/Logs/*.log", "@Resources/Logs/*.old",
     "CHANGELOG.md", "README.md", ".gitignore", ".gitattributes",
 ]
 KEEP = ["@Resources/Layouts/.gitkeep", "@Resources/Cache/.gitkeep", "@Resources/Logs/.gitkeep"]

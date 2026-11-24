@@ -1,6 +1,67 @@
 # Changelog
 
-## Unreleased
+## 5.0.0
+The aim of this release: only the lyrics on screen, readable over anything, including games.
+
+**Wrong lyrics? Pick another match**
+- The new ⇄ corner button, right-click → *Wrong lyrics? Show the next match* and *Settings → Lyrics → Previous / Next match* step through
+  the other LRCLIB results for the song that is playing.
+- *Settings → Lyrics → Search LRCLIB...* searches with your own words (a different spelling, the original-language title, ...).
+  Right-click → *Search for the right lyrics...* opens that tab.
+- Your pick is **remembered per song** (`@Resources\Settings\lyrics_picks.txt`, fetched by its LRCLIB id next time).
+  *Use the automatic match* (also in the right-click menu) forgets it. A short message at the top of the lyrics says which match is in use.
+
+**Real word-by-word timing**
+- Lyrics in *enhanced LRC* (`<mm:ss.xx>` before each word) now light every word at its real time. Without word stamps the glow
+  falls back to the estimate as before. Works with wrapped lines and non-Latin scripts.
+
+**Better matching and parsing**
+- Every LRCLIB result is scored: synced lyrics first, then artist and title match, then how close its length is to the playing track.
+  Results whose artist, title and length all disagree are dropped.
+- If the exact search finds nothing usable, a looser search runs with a cleaned title (no ` - Remastered`, `(feat. ...)`, `[Live]`).
+- LRC parser: several timestamps on one line, `[mm:ss:xx]`, `[offset:]` and hour stamps. Before the first line is sung, it is shown as the next line.
+- Each request writes its own `Cache\lrclib_<n>.json`, so a slow answer for the previous song can never show up on the new one.
+  The old single `Cache\lrclib.json` is removed on first run.
+
+**Over games and fullscreen apps**
+- *Settings → More → Show over games & fullscreen apps* (on by default) keeps the lyrics and the corner buttons above other windows.
+  This works for borderless and windowed games; exclusive fullscreen hides every desktop overlay, so switch the game to borderless.
+- New *Game overlay* preset (Layout tab): lyrics only, 2 lines, on top, click-through, position locked. New *Lock position* toggle.
+- While the lyrics are click-through, hovering the top-right corner brings the corner buttons back.
+
+**Lighter**
+- Meters are only redrawn when something changes (`DefaultUpdateDivider=-1`; the engine updates exactly what it changed).
+  Track length and cover are read about once a second instead of every frame; the *Now playing* meters only update in that layout.
+
+**Look**
+- **Black & White is the new default theme:** white text with a dark outline, readable over any game or window. The old *Mono* theme
+  is now called *White glow*. New *Minimal* box style. New installs and *Reset everything* use Black & White; on upgrade your own
+  settings are kept.
+- Status messages (*Searching...*, *No lyrics found*, ...) fade out by themselves. The hover hint hides while a message is showing.
+
+**Settings panel redesign**
+- Sidebar with 8 tabs: **Layout · Style · Box · Motion · Lyrics · Saved · More · About** (560 × 600 px). Whole toggle rows are clickable,
+  buttons show a hover outline, values sit in pills.
+- New **Lyrics** tab: the song that is playing, which lyrics are in use, previous / next match, search, automatic match, and timing for
+  this song and for all songs.
+- Right-click menu: *Settings...*, *Wrong lyrics? Show the next match*, *Search for the right lyrics...*, *Use the automatic match again*.
+
+**Corner buttons**
+- Four buttons now: ⇄ next match, ⚙ settings, ↖ click-through (lit white = on), ⏻ close (two clicks). The window is 132 × 30.
+- They are re-raised every 1.5 s while shown, so clicking or dragging the lyrics can't cover them.
+
+**Developers**
+- `Simulate('Artist','Title',seconds)` pretends a song is playing (no Spotify needed); `SimSeek(sec)` jumps, `Simulate('')` stops.
+  Fetching, matching and timing run for real. See `CONTRIBUTING.md`.
+- `tools/check_settings.py` also checks that every function called on the lyrics engine (from Main, Launcher, Settings) exists.
+- `build_rmskin.py` leaves out `lyrics_picks.txt` and the cache's state files.
+
+**Fixes**
+- `User.default.inc` was missing a line break (`BorderRGB=...ShowGear=1` on one line), so new installs got a broken border color
+  and no `ShowGear` default.
+- The status-message state was used before it was declared in the Lua engine, so a status could fail to show or hide.
+
+**Install-Prerequisites.bat**
 - **`Install-Prerequisites.bat`** (repo root): checks Rainmeter 4.5+, the WebNowPlaying plugin, Spotify Desktop (warns about the Microsoft Store version),
   Spicetify with `webnowplaying.js`, `curl.exe` and whether the skin is installed. For each missing piece it asks before installing
   (winget for Rainmeter / Spotify / Spicetify; the plugin DLL from the official WebNowPlaying GitHub release), and can open the `.rmskin` from `releases/`.
