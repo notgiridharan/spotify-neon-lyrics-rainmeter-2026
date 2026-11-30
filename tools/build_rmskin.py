@@ -9,6 +9,7 @@ User.default.inc so every install starts from clean defaults.
 """
 import os
 import re
+import struct
 import sys
 import zipfile
 import fnmatch
@@ -80,6 +81,11 @@ def main():
         z.write(os.path.join(ROOT, "@Resources", "Settings", "User.default.inc"),
                 f"Skins/{SKIN}/@Resources/Settings/User.inc")
         count += 1
+    # Rainmeter's installer only accepts packages that end with its footer:
+    # <zip size: int64 LE> <flags: 1 byte> "RMSKIN\0". Without it: "Invalid package".
+    size = os.path.getsize(out)
+    with open(out, "ab") as f:
+        f.write(struct.pack("<q", size) + b"\x00" + b"RMSKIN\x00")
     print(f"built {out} ({count} files, {os.path.getsize(out) // 1024} KB)")
 
 

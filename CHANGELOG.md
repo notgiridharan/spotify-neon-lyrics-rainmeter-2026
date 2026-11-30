@@ -55,6 +55,8 @@ The aim of this release: only the lyrics on screen, readable over anything, incl
   Fetching, matching and timing run for real. See `CONTRIBUTING.md`.
 - `tools/check_settings.py` also checks that every function called on the lyrics engine (from Main, Launcher, Settings) exists.
 - `build_rmskin.py` leaves out `lyrics_picks.txt` and the cache's state files.
+- **Fix - "Invalid package":** `build_rmskin.py` now appends the footer Rainmeter's installer requires (zip size + `RMSKIN`).
+  Packages built without it, including the 4.9.0 release, were rejected; `SpotifyNeonLyrics_4.9.0.rmskin` is repaired.
 
 **Fixes**
 - `User.default.inc` was missing a line break (`BorderRGB=...ShowGear=1` on one line), so new installs got a broken border color
