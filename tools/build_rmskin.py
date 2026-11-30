@@ -62,8 +62,9 @@ def main():
         "LoadType=Skin\r\n"
         f"Load={SKIN}\\Main.ini\r\n"
         f"VariableFiles={SKIN}\\@Resources\\Settings\\User.inc\r\n"
-        "MinimumRainmeter=4005000\r\n"
-        "MinimumWindows=6001\r\n"
+        # dotted versions: the installer reads "4005000" as major version 4005000 and refuses to install
+        "MinimumRainmeter=4.5.0\r\n"
+        "MinimumWindows=6.1\r\n"
     )
     count = 0
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:

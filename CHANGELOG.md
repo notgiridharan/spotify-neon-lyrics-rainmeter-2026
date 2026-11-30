@@ -57,6 +57,7 @@ The aim of this release: only the lyrics on screen, readable over anything, incl
 - `build_rmskin.py` leaves out `lyrics_picks.txt` and the cache's state files.
 - **Fix - "Invalid package":** `build_rmskin.py` now appends the footer Rainmeter's installer requires (zip size + `RMSKIN`).
   Packages built without it, including the 4.9.0 release, were rejected; `SpotifyNeonLyrics_4.9.0.rmskin` is repaired.
+- **Fix - "Rainmeter 4005000 or higher is required":** `RMSKIN.ini` now uses dotted versions (`MinimumRainmeter=4.5.0`, `MinimumWindows=6.1`).
 
 **Fixes**
 - `User.default.inc` was missing a line break (`BorderRGB=...ShowGear=1` on one line), so new installs got a broken border color
