@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.0.1
+- **Fix - corner buttons vanished while you were using them:** the buttons sit inside the lyrics' top-right corner, so sliding just past
+  a button (e.g. past ⏻) put the pointer back on the lyrics, which restarted the 2-second hover delay and hid the buttons instantly.
+  Now they stay while the pointer is on the lyrics or on the buttons, and hide 3 s after it has left both. The delay only applies while they are hidden.
+- **Fix - clicks on the corner buttons went to the lyrics:** Rainmeter keeps re-raising "stay topmost" skins, and the lyrics update 30×/s,
+  so they sat above the buttons about two-thirds of the time and swallowed the clicks. While the buttons are shown the lyrics drop to plain
+  *topmost* (still above other apps) and go back to *stay topmost* when the buttons hide.
+- Tested in Rainmeter: hover → show after 2 s, move onto the buttons and back, jitter at the edge, leave → hide after 3 s, the buttons on top
+  in every sample while shown (also after the lyrics were forced above them), two-click close.
+
 ## 5.0.0
 The aim of this release: only the lyrics on screen, readable over anything, including games.
 
