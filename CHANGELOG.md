@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.2
+- **Corner buttons:** appear as soon as the pointer is on the lyrics (no 2-second wait) and hide 0.5 s after it leaves the lyrics
+  and the buttons. Moving around inside the lyrics or between the buttons never hides them. The *Hover delay* setting is removed.
+
 ## 5.0.1
 - **Fix - corner buttons vanished while you were using them:** the buttons sit inside the lyrics' top-right corner, so sliding just past
   a button (e.g. past ⏻) put the pointer back on the lyrics, which restarted the 2-second hover delay and hid the buttons instantly.

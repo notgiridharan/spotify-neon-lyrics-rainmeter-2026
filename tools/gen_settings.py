@@ -410,8 +410,7 @@ hint("L_GameHint", 7, y, "Games: use Borderless or Windowed mode - exclusive ful
 y += 24
 y = section(7, "Corner", "Corner buttons", y)
 y = toggle(7, "ShowGear", "Show the corner buttons (top-right)", y)
-y = toggle(7, "GearHoverOnly", "Only after hovering the lyrics", y)
-y = stepper(7, "GearDelay", "Hover delay", y, 0.5, 0.5, 10)
+y = toggle(7, "GearHoverOnly", "Only while hovering the lyrics", y)
 y = section(7, "Trouble", "Troubleshooting", y)
 y = toggle(7, "DebugLog", "Debug log (for bug reports)", y)
 hw = (CW - 8) // 2
