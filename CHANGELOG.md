@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0.3
+- **Corner buttons delay is back:** *Settings -> More -> Appear after (seconds)*, 0-10 s in 0.5 s steps. Default **0** (show at once),
+  which is also applied to existing installs. They still hide 0.5 s after the pointer leaves the lyrics and the buttons.
+
 ## 5.0.2
 - **Corner buttons:** appear as soon as the pointer is on the lyrics (no 2-second wait) and hide 0.5 s after it leaves the lyrics
   and the buttons. Moving around inside the lyrics or between the buttons never hides them. The *Hover delay* setting is removed.

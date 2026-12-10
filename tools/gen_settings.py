@@ -411,6 +411,7 @@ y += 24
 y = section(7, "Corner", "Corner buttons", y)
 y = toggle(7, "ShowGear", "Show the corner buttons (top-right)", y)
 y = toggle(7, "GearHoverOnly", "Only while hovering the lyrics", y)
+y = stepper(7, "GearDelay", "Appear after (seconds)", y, 0.5, 0, 10)
 y = section(7, "Trouble", "Troubleshooting", y)
 y = toggle(7, "DebugLog", "Debug log (for bug reports)", y)
 hw = (CW - 8) // 2
